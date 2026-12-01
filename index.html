@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uganda Red Cross Society - Saving Lives</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init("VlyHr0TMod-s59sfp");</script>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>Tel: +256785576219</span>
+    <span>Toll Free: 0800 211 088</span>
+    <span>Shop at the URCS store</span>
+    <span>f X Youtube IG in</span>
+  </div>
+</div>
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-circle">URCS</div>
+      <div class="logo-text"><b>UGANDA RED CROSS</b><br><small>SOCIETY</small></div>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()">Menu</button>
+    <nav id="mainNav">
+      <a href="#" class="nav-link" onclick="showHome();return false;">Home</a>
+      <div class="dropdown">
+        <button class="drop-btn" type="button">About <span class="arrow">⌄</span></button>
+        <div class="drop-menu small-menu">
+          <a href="#" data-page="Overview">Overview</a>
+          <a href="#" data-page="Fundamental Principles">Fundamental Principles</a>
+          <a href="#" data-page="Our Branch Network">Our Branch Network</a>
+          <a href="#" data-page="Core Values">Core Values</a>
+          <a href="#" data-page="Central Governing Board">Central Governing Board</a>
+          <a href="#" data-page="Senior Management Team">Senior Management Team</a>
+          <a href="#" data-page="Integrity Committee">Integrity Committee</a>
+          <a href="#" data-page="Youth">Youth</a>
+        </div>
+      </div>
+            <div class="dropdown">
+        <button class="drop-btn" type="button">Programs <span class="arrow">⌄</span></button>
+        <div class="drop-menu mega mega-2">
+          <div class="mega-col">
+            <h3>Health and Social Services</h3>
+            <a href="#" data-page="Epidemic and pandemic preparedness program">Epidemic and pandemic preparedness program</a>
+            <a href="#" data-page="Water, Sanitation and Hygiene (WASH)">Water, Sanitation and Hygiene (WASH)</a>
+            <a href="#" data-page="Keep A Girl in School (KAGIS)">Keep A Girl in School (KAGIS)</a>
+            <a href="#" data-page="Blood Donor Recruitment">Blood Donor Recruitment</a>
+            <a href="#" data-page="First Aid and ambulance services">First Aid and ambulance services</a>
+            <a href="#" data-page="Nutrition project">Nutrition project</a>
+            <a href="#" data-page="Maternal Newborn and Child Health (MNCH)">Maternal Newborn and Child Health (MNCH)</a>
+          </div>
+          <div class="mega-col">
+            <h3>Disaster Risk Management</h3>
+            <a href="#" data-page="Emergency Preparedness & Response (EPR)">Emergency Preparedness & Response (EPR)</a>
+            <a href="#" data-page="Climate Action & Environment">Climate Action & Environment</a>
+            <a href="#" data-page="The Humanitarian Research Unit">The Humanitarian Research Unit</a>
+            <a href="#" data-page="Cash Business Initiatives Unit">Cash Business Initiatives Unit</a>
+            <a href="#" data-page="Protection and Restoration of Family Links">Protection and Restoration of Family Links</a>
+            <a href="#" data-page="Food Security and Livelihoods">Food Security and Livelihoods</a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="drop-btn" type="button">First Aid Training <span class="arrow">⌄</span></button>
+        <div class="drop-menu mega mega-4">
+          <div class="mega-col">
+            <h3>For Individuals</h3>
+            <a href="#" data-page="First Aid Skills Training at work place">First Aid Skills Training at work place</a>
+            <a href="#" data-page="Cardiopulmonary Resuscitation (CPR) Training">Cardiopulmonary Resuscitation (CPR) Training</a>
+            <a href="#" data-page="Basic First Aid Training">Basic First Aid Training</a>
+            <a href="#" data-page="Standard First Aid Training">Standard First Aid Training</a>
+            <a href="#" data-page="Refresher First Aid Training">Refresher First Aid Training</a>
+            <a href="#" data-page="Basic Ambulance Management course">Basic Ambulance Management course</a>
+            <a href="#" data-page="Automated External Defibrillator (AED) Training">Automated External Defibrillator (AED) Training</a>
+            <a href="#" data-page="Basic Fire safety Training for Individuals">Basic Fire safety Training for Individuals</a>
+          </div>
+          <div class="mega-col">
+            <h3>For Families</h3>
+            <a href="#" data-page="First Aid Training for the Family">First Aid Training for the Family</a>
+            <a href="#" data-page="Training for Nannies/ Baby sitting & Care">Training for Nannies / Baby sitting & Care</a>
+            <a href="#" data-page="Fire Safety Training for Families">Fire Safety Training for Families</a>
+            <div class="mega-note"><b>Family Package</b><br>Train whole family at home.<br><span>From UGX 150,000</span></div>
+          </div>
+          <div class="mega-col">
+            <h3>For Organizations</h3>
+            <a href="#" data-page="First Aid Skills Training">First Aid Skills Training</a>
+            <a href="#" data-page="Organizational Safety and Health Training (OSH)">Organizational Safety and Health Training (OSH)</a>
+            <a href="#" data-page="CPR Training">Cardiopulmonary Resuscitation (CPR)</a>
+            <a href="#" data-page="AED Training">Automated External Defibrillator (AED)</a>
+            <a href="#" data-page="Water Quality & Testing Training">Water Quality & Testing Training</a>
+            <a href="#" data-page="Fire Safety Training">Fire Safety Training</a>
+          </div>
+          <div class="mega-col">
+            <h3>First Aid in Schools</h3>
+            <a href="#" data-page="Groups - Cohorts of 30 participants">Groups - Cohorts of 30 participants</a>
+            <a href="#" data-page="Bronze Youth First Aid Course">Individual - Bronze Youth First Aid Course</a>
+            <a href="#" data-page="Silver Youth First Aid Course">Individual - Silver Youth First Aid Course</a>
+            <a href="#" data-page="Gold Youth First Aid Course">Individual - Gold Youth First Aid Course</a>
+            <a href="#" data-page="Road Safety Skills Training">Road Safety Skills Training</a>
+            <div class="mega-note red-note"><b>School Offer</b><br>30 students = 1 Cohort<br><span>Book now!</span></div>
+          </div>
+        </div>
+      </div>
+            <div class="dropdown">
+        <button class="drop-btn" type="button">Ambulances <span class="arrow">⌄</span></button>
+        <div class="drop-menu small-menu">
+          <a href="#" data-page="Emergency Response Ambulances">Emergency Response Ambulances</a>
+          <a href="#" data-page="Commercial Ambulances">Commercial Ambulances</a>
+          <div class="menu-emergency">EMERGENCY?<br><b>0800 211 088</b><br><small>Call Now - Free</small></div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="drop-btn" type="button">Resources <span class="arrow">⌄</span></button>
+        <div class="drop-menu small-menu">
+          <a href="#" data-page="News">News</a>
+          <a href="#" data-page="Videos">Videos</a>
+          <a href="#" data-page="Publications">Publications</a>
+          <a href="#" data-page="Newsletter">Newsletter</a>
+          <a href="#" data-page="Ebola Response Dashboard">Ebola Response Dashboard</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="drop-btn" type="button">Join Us <span class="arrow">⌄</span></button>
+        <div class="drop-menu small-menu">
+          <a href="#" data-page="Careers & Opportunities">Careers & Opportunities</a>
+          <a href="mailto:rubangakenem70@gmail.com">Work Email - rubangakenem70@gmail.com</a>
+          <div class="menu-email">Send CV to:<br><b>rubangakenem70@gmail.com</b></div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="drop-btn" type="button">Volunteer <span class="arrow">⌄</span></button>
+        <div class="drop-menu small-menu">
+          <a href="#" data-page="Member Registration">Member Registration</a>
+          <a href="#" data-page="Volunteer Opportunities">Volunteer Opportunities</a>
+        </div>
+      </div>
+      <a href="#" class="nav-icon" onclick="openSearch();return false;">🔍 Search</a>
+<a href="#" class="nav-icon" onclick="openCart();return false;">🛒 Cart <span class="cart" id="cartCount">0</span></a>
+<a href="#" class="donate-btn" onclick="openDonate();return false;">❤️ Donate</a>
+    </nav>
+  </div>
+</header>
+<div id="homeView">
+  <section class="hero-slider">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1584515933487-779824d29309?w=1400')">
+      <div class="slide-text"><span class="slide-tag">AMBULANCE SERVICES</span><h1>First Aid & Ambulances Services</h1><p>URCS ambulances are located on major highways and equipped with sundries to offer first aid services during Road Traffic accidents and emergencies.</p><p class="toll">Toll free: 0800 211 088</p><button onclick="openPage('First Aid and ambulance services')">Learn More</button></div>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=1400')">
+      <div class="slide-text"><span class="slide-tag">HEALTH EMERGENCY</span><h1>Pandemics & Epidemics response</h1><p>URCS teams are at the front line of response to outbreaks and pandemics in Uganda - surveillance, risk communication and community response.</p><p class="toll">Email: rubangakenem70@gmail.com</p><button onclick="openPage('Epidemic and pandemic preparedness program')">Learn More</button></div>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1400')">
+      <div class="slide-text"><span class="slide-tag">HUMANITARIAN</span><h1>Always There. Saving Lives.</h1><p>Uganda Red Cross Society is the leading humanitarian organization in Uganda. Disaster response, Health, WASH and Youth.</p><p class="toll">Join 100,000+ Volunteers</p><button onclick="openPage('Overview')">Learn More</button></div>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1400')">
+      <div class="slide-text"><span class="slide-tag">BLOOD DONATION</span><h1>Donate Blood, Save 3 Lives</h1><p>Every 2 seconds someone needs blood. Be a hero. Find nearest blood drive near you today.</p><p class="toll">Email: rubangakenem70@gmail.com</p><button onclick="openPage('Blood Donor Recruitment')">Donate Blood</button></div>
+    </div>
+    <div class="slider-arrows"><button type="button" onclick="prevSlide()">^</button><button type="button" onclick="nextSlide()">v</button></div>
+    <div class="slider-dots"><span class="dot active" onclick="goSlide(0)"></span><span class="dot" onclick="goSlide(1)"></span><span class="dot" onclick="goSlide(2)"></span><span class="dot" onclick="goSlide(3)"></span></div>
+  </section>
+  <section class="boxes">
+    <div class="box"><h3>Ambulance Services</h3><p>24/7 emergency ambulance. Toll Free 0800 211 088. On major highways.</p><a href="#" data-page="Emergency Response Ambulances">Book Ambulance</a></div>
+    <div class="box"><h3>First Aid Training</h3><p>Learn to save life. For Individuals, Families, Schools & Organizations.</p><a href="#" data-page="Basic First Aid Training">View Courses</a></div>
+    <div class="box"><h3>Blood Donation</h3><p>Donate blood, save 3 lives. Find nearest blood drive near you.</p><a href="#" data-page="Blood Donor Recruitment">Donate Blood</a></div>
+    <div class="box"><h3>Volunteer</h3><p>Join 100,000+ volunteers making Uganda safer.</p><a href="#" data-page="Member Registration">Join Us</a></div>
+  </section>
+  <section class="stats">
+    <div><b>51</b><span>Branches</span></div>
+    <div><b>100K+</b><span>Volunteers</span></div>
+    <div><b>60+</b><span>Years Serving</span></div>
+    <div><b>24/7</b><span>Ambulance</span></div>
+  </section>
+  <section class="why">
+    <h2>Why Choose Uganda Red Cross?</h2>
+    <div class="why-grid">
+      <div><h3>Certified Trainers</h3><p>All trainers are certified by URCS and Ministry of Health.</p></div>
+      <div><h3>Nationwide</h3><p>We are in every district. Kampala, Gulu, Mbale, Mbarara, Arua.</p></div>
+      <div><h3>Fast Response</h3><p>Ambulance in minutes. Toll Free 0800 211 088.</p></div>
+    </div>
+  </section>
+</div>
+<div id="pageView" style="display:none;">
+  <div class="page-wrap">
+    <button class="back-btn" onclick="showHome()">Back to Home</button>
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> / <span id="crumb">Page</span></div>
+    <h1 id="pageTitle">Title</h1>
+    <img id="pageImg" src="" alt="Page image">
+    <p id="pageDesc" class="page-desc"></p>
+    <div id="pageExtra"></div>
+    <div class="price-box" id="priceBox"></div>
+    <div class="page-actions">
+      <button type="button" onclick="scrollToForm()">Apply / Book Now</button>
+      <a class="mail-btn" href="mailto:rubangakenem70@gmail.com">rubangakenem70@gmail.com</a>
+      <a class="call-btn" href="tel:0800211088">0800 211 088</a>
+    </div>
+  </div>
+</div>
+<section class="form-section" id="formSection">
+  <h2 id="formTitle">Book / Apply</h2>
+  <p id="formSub">Fill this form, we will contact you. Email: rubangakenem70@gmail.com</p>
+  <form class="form-box" id="mainForm">
+    <div class="form-row">
+      <input type="text" id="fName" placeholder="Full Name *" required>
+      <input type="tel" id="fPhone" placeholder="Phone e.g. 0770000000 *" required>
+    </div>
+    <div class="form-row">
+      <input type="email" id="fEmail" placeholder="Your Email *" required>
+      <input type="text" id="fDistrict" placeholder="District / Location">
+    </div>
+    <select id="courseSelect" required>
+      <option value="">-- Choose Course / Service --</option>
+      <option>Member Registration</option>
+      <option>Volunteer Opportunities</option>
+      <option>Careers & Opportunities</option>
+      <option>Basic First Aid Training</option>
+      <option>Standard First Aid Training</option>
+      <option>CPR Training</option>
+      <option>Emergency Response Ambulances</option>
+      <option>Commercial Ambulances</option>
+      <option>Blood Donor Recruitment</option>
+      <option>Overview</option>
+      <option>News</option>
+    </select>
+    <textarea id="fMsg" rows="3" placeholder="Your message... e.g. I want training for 20 staff in Kampala"></textarea>
+    <button type="submit" id="submitBtn">Submit Request</button>
+    <p class="form-note">By submitting, you agree to be contacted by Uganda Red Cross Society on phone / email.</p>
+  </form>
+  <div id="formSuccess" style="display:none;" class="success-box"><h3>Thank You!</h3><p id="successText"></p><button type="button" onclick="document.getElementById('formSuccess').style.display='none'">OK</button></div>
+</section>
+<footer>
+  <div class="footer-grid">
+    <div><h3>UGANDA RED CROSS</h3><p>Plot 551/555 Rubaga Road, Kampala<br>Tel: +256785576219<br>Toll Free: 0800 211 088<br>Email: rubangakenem70@gmail.com</p></div>
+    <div><h3>Quick Links</h3><p><a href="#" data-page="Overview">About Us</a><br><a href="#" data-page="Careers & Opportunities">Careers</a><br><a href="#" data-page="Volunteer Opportunities">Volunteer</a></p></div>
+    <div><h3>Services</h3><p><a href="#" data-page="Basic First Aid Training">First Aid</a><br><a href="#" data-page="Emergency Response Ambulances">Ambulance</a><br><a href="#" data-page="Blood Donor Recruitment">Blood</a></p></div>
+  </div>
+  <p class="copyright">2026 Uganda Red Cross Society. All Rights Reserved. | Email: rubangakenem70@gmail.com | <a href="#" onclick="adminLogin();return false;" style="color:#fff;">Admin Login</a></p>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBP7fNl63AlOMkC8PoEDw3I7HXYEFnhJxE",
+  authDomain: "red-cross-uganda.firebaseapp.com",
+  projectId: "red-cross-uganda",
+  storageBucket: "red-cross-uganda.firebasestorage.app",
+  messagingSenderId: "798600376367",
+  appId: "1:798600376367:web:6724c12ac907d62b5696da",
+  measurementId: "G-1KW3DXSFEC"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+try{ firebase.analytics(); }catch(e){}
+const PAGES = {
+"Overview":{img:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1000",price:"Free to Join",desc:"Uganda Red Cross Society (URCS) is the leading humanitarian organization in Uganda, part of the International Red Cross and Red Crescent Movement. Founded in 1962, we save lives, protect dignity and help communities prepare for disasters.",extra:"<h3>What We Do</h3><ul><li>Disaster Preparedness & Response</li><li>Health, WASH & First Aid</li><li>Blood Donor Recruitment</li><li>Youth & Volunteer Development</li><li>Restoring Family Links</li></ul>"},
+"Fundamental Principles":{img:"https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000",price:"Our Guiding Values",desc:"Humanity, Impartiality, Neutrality, Independence, Voluntary Service, Unity, Universality. These 7 Fundamental Principles guide every Red Cross action.",extra:"<ul><li><b>Humanity:</b> Prevent suffering</li><li><b>Impartiality:</b> Help without discrimination</li><li><b>Neutrality:</b> No side in conflict</li><li><b>Independence:</b> Always autonomous</li><li><b>Voluntary Service:</b> Not for profit</li><li><b>Unity:</b> One Society per country</li><li><b>Universality:</b> Equal worldwide</li></ul>"},
+"Our Branch Network":{img:"https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1000",price:"51 Branches",desc:"URCS has 51 branches across Uganda - from Kampala to Karamoja, from Arua to Mbale.",extra:"<p><b>Head Office:</b> Plot 551/555 Rubaga Road, Kampala<br><b>Email:</b> rubangakenem70@gmail.com</p>"},
+"Core Values":{img:"https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1000",price:"Integrity First",desc:"Integrity, Accountability, Compassion, Respect, Excellence and Teamwork.",extra:""},
+"Central Governing Board":{img:"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1000",price:"Governance",desc:"The Central Governing Board provides strategic oversight and policy direction.",extra:""},
+"Senior Management Team":{img:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1000",price:"Leadership",desc:"Senior Management Team leads day-to-day operations.",extra:""},
+"Integrity Committee":{img:"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1000",price:"Transparency",desc:"Integrity Committee ensures transparency and accountability.",extra:"<p>Report fraud to: <b>rubangakenem70@gmail.com</b></p>"},
+"Youth":{img:"https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=1000",price:"Free for Schools",desc:"Youth clubs in schools teach First Aid, leadership and community service.",extra:""},
+"Member Registration":{img:"https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1000",price:"UGX 20,000 / year",desc:"Become a member. Pay membership, get ID, join branch activities.",extra:"<ul><li>Official ID Card</li><li>Discount on Courses</li><li>Vote in Branch Elections</li></ul>"},
+"Volunteer Opportunities":{img:"https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000",price:"Free - We Train You",desc:"Volunteer in First Aid, Blood, Disaster Response, WASH, Youth.",extra:""},
+"Careers & Opportunities":{img:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1000",price:"Apply Free",desc:"Work with us. Send CV to rubangakenem70@gmail.com",extra:"<p>Email CV to <b>rubangakenem70@gmail.com</b></p><ul><li>First Aid Trainer - Kampala</li><li>Branch Coordinator - Gulu</li><li>Driver / Ambulance - Mbarara</li></ul>"},
+"Donate":{img:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1000",price:"Any Amount",desc:"Your donation saves lives. Support ambulances, blood, disaster response.",extra:""},
+"Epidemic and pandemic preparedness program":{img:"https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=1000",price:"Community Programme",desc:"We prepare communities for Ebola, COVID-19, Cholera, Marburg - surveillance, risk communication, hygiene.",extra:""},
+"Water, Sanitation and Hygiene (WASH)":{img:"https://images.unsplash.com/photo-1541252260730-1b3c6b3b3b3b?w=1000",price:"Community Project",desc:"Clean water, toilets and hygiene for schools and communities.",extra:""},
+"Keep A Girl in School (KAGIS)":{img:"https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=1000",price:"Sponsor a Girl",desc:"KAGIS keeps girls in school with pads, mentorship and safe spaces.",extra:""},
+"Blood Donor Recruitment":{img:"https://images.unsplash.com/photo-1615461066841-6116e610c4e4?w=1000",price:"Free - Save Life",desc:"Donate blood, save 3 lives. Age 17-65, weight 50kg+, healthy.",extra:""},
+"First Aid and ambulance services":{img:"https://images.unsplash.com/photo-1584515933487-779824d29309?w=1000",price:"Toll Free 0800 211 088",desc:"First Aid and ambulance services on highways, events, schools, workplaces. 24/7.",extra:""},
+"Nutrition project":{img:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000",price:"Community",desc:"Fighting malnutrition in children under 5 and mothers.",extra:""},
+"Maternal Newborn and Child Health (MNCH)":{img:"https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=1000",price:"Free in Communities",desc:"Saving mothers and babies. Antenatal, skilled birth, immunization.",extra:""},
+"Emergency Preparedness & Response (EPR)":{img:"https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1000",price:"24/7 Response",desc:"When floods, landslides, fires happen, URCS is first there.",extra:""},
+"Climate Action & Environment":{img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1000",price:"Tree Planting",desc:"Planting trees, climate education, early warning.",extra:""},
+"The Humanitarian Research Unit":{img:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1000",price:"Research",desc:"Evidence for action. We study disasters and health.",extra:""},
+"Cash Business Initiatives Unit":{img:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1000",price:"Cash Support",desc:"Cash transfers to disaster-affected families.",extra:""},
+"Protection and Restoration of Family Links":{img:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1000",price:"Free Service",desc:"We help families separated by disaster to find each other.",extra:""},
+"Food Security and Livelihoods":{img:"https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1000",price:"Livelihood Support",desc:"Seeds, tools, training and Village Savings groups.",extra:""},
+"Basic First Aid Training":{img:"https://images.unsplash.com/photo-1584515933487-779824d29309?w=1000",price:"UGX 80,000 - 1 Day",desc:"Learn bleeding control, CPR, choking, burns, fractures. Certificate included.",extra:"<ul><li>CPR & Choking</li><li>Bleeding & Bandaging</li><li>Certificate - Valid 2 Years</li></ul>"},
+"Standard First Aid Training":{img:"https://images.unsplash.com/photo-1584515933487-779824d29309?w=1000",price:"UGX 150,000 - 3 Days",desc:"Deep training for workplaces, drivers, teachers, security.",extra:""},
+"CPR Training":{img:"https://images.unsplash.com/photo-1584515933487-779824d29309?w=1000",price:"UGX 60,000 - Half Day",desc:"Cardiopulmonary Resuscitation - save someone whose heart stops.",extra:""},
+"Emergency Response Ambulances":{img:"https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=1000",price:"Toll Free 0800 211 088",desc:"Emergency ambulances on major highways. Fast, equipped, with trained medics.",extra:"<p>Call NOW: 0800 211 088 | Backup: +256785576219</p>"},
+"Commercial Ambulances":{img:"https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=1000",price:"From UGX 150,000",desc:"Hire ambulance for events, matches, weddings, funerals, patient transfer.",extra:""},
+"News":{img:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000",price:"Latest Updates",desc:"Latest news and stories from Uganda Red Cross Society.",extra:""},
+"Videos":{img:"https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1000",price:"Watch Free",desc:"Watch our work in action.",extra:""},
+"Publications":{img:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1000",price:"Free PDF",desc:"Annual Reports, First Aid Manual, Strategic Plan - Download free.",extra:""},
+"Newsletter":{img:"https://images.unsplash.com/photo-1557200134-90327ee9fafa?w=1000",price:"Free Monthly",desc:"Subscribe to monthly newsletter.",extra:""},
+"Ebola Response Dashboard":{img:"https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=1000",price:"Live Data",desc:"Ebola Response Dashboard - cases, volunteers, districts covered.",extra:""}
+};
+function getPageData(title){
+  if(PAGES[title]) return PAGES[title];
+  return {img:"https://images.unsplash.com/photo-1584515933487-779824d29309?w=1000",price:"Contact for Price",desc:title+" - Uganda Red Cross Society provides this service across Uganda. Contact us for details.",extra:"<p>Tel +256785576219 | Toll Free 0800 211 088 | Email rubangakenem70@gmail.com</p>"};
+}
+function adminLogin(){
+  var p = prompt("Enter Admin Password:");
+  if(p === null) return;
+  if(p === "RedCross123"){
+    window.location.href = "admin.html";
+  } else {
+    alert("Wrong password! Try again.");
+  }
+}
+function openPage(title){
+  closeAllMenus(); closeMobile();
+  var d = getPageData(title);
+  document.getElementById('pageTitle').innerText = title;
+  document.getElementById('crumb').innerText = title;
+  document.getElementById('pageImg').src = d.img;
+  document.getElementById('pageDesc').innerText = d.desc;
+  document.getElementById('pageExtra').innerHTML = d.extra;
+  document.getElementById('priceBox').innerHTML = "<b>Price / Info:</b> " + d.price;
+  document.getElementById('formTitle').innerText = "Apply for: " + title;
+  document.getElementById('formSub').innerText = "You selected: " + title + " - Fill form, we will call you.";
+  document.getElementById('homeView').style.display = 'none';
+  document.getElementById('pageView').style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+  var sel = document.getElementById('courseSelect');
+  if(sel){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===title) sel.selectedIndex=i; } }
+  var m = document.getElementById('fMsg'); if(m) m.value = "I want: " + title;
+}
+function showHome(){ document.getElementById('pageView').style.display='none'; document.getElementById('homeView').style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
+function scrollToForm(){ document.getElementById('formSection').scrollIntoView({behavior:'smooth'}); }
+function closeAllMenus(){ document.querySelectorAll('.drop-menu').forEach(function(m){ m.classList.remove('show'); }); document.querySelectorAll('.drop-btn').forEach(function(b){ b.classList.remove('open'); }); }
+function toggleMobile(){ document.getElementById('mainNav').classList.toggle('mobile-open'); closeAllMenus(); }
+function closeMobile(){ document.getElementById('mainNav').classList.remove('mobile-open'); }
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.drop-btn');
+  if(btn){ e.preventDefault(); e.stopPropagation(); var menu=btn.nextElementSibling; var wasOpen=menu.classList.contains('show'); closeAllMenus(); if(!wasOpen){ menu.classList.add('show'); btn.classList.add('open'); } return; }
+  var link = e.target.closest('[data-page]');
+  if(link){ e.preventDefault(); e.stopPropagation(); closeAllMenus(); closeMobile(); openPage(link.getAttribute('data-page')); return; }
+  if(!e.target.closest('.dropdown')) closeAllMenus();
+});
+var cur=0, slides=document.querySelectorAll('.slide'), dots=document.querySelectorAll('.dot');
+function showSlide(n){ cur=(n+slides.length)%slides.length; slides.forEach(function(s,i){ s.classList.toggle('active',i===cur); }); dots.forEach(function(d,i){ d.classList.toggle('active',i===cur); }); }
+function nextSlide(){ showSlide(cur+1); }
+function prevSlide(){ showSlide(cur-1); }
+function goSlide(n){ showSlide(n); }
+setInterval(nextSlide,6000);
+document.getElementById('mainForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var btn=document.getElementById('submitBtn');
+  btn.innerText="Sending..."; btn.disabled=true;
+  var data={name:document.getElementById('fName').value,phone:document.getElementById('fPhone').value,email:document.getElementById('fEmail').value,district:document.getElementById('fDistrict').value,course:document.getElementById('courseSelect').value,message:document.getElementById('fMsg').value,status:"New",createdAt:firebase.firestore.FieldValue.serverTimestamp(),dateString:new Date().toLocaleString()};
+  try{
+    await db.collection("applications").add(data);
+    await emailjs.send("service_73kbnlm","template_9c9pkir",{name:data.name,from_name:data.name,email:data.email,from_email:data.email,reply_to:data.email,to_email:"rubangakenem70@gmail.com",phone:data.phone,district:data.district,course:data.course,message:data.message,title:"NEW: "+data.course+" - "+data.name});
+    document.getElementById('successText').innerText="Hi "+data.name+"! Received for: "+data.course+". We will call you on "+data.phone;
+    document.getElementById('formSuccess').style.display='block';
+    this.reset();
+  }catch(err){
+  alert("EMAILJS ERROR: " + JSON.stringify(err));
+  document.getElementById('successText').innerText="Email Failed: " + (err.text || JSON.stringify(err));
+  document.getElementById('formSuccess').style.display='block';
+}
+  btn.innerText="Submit Request"; btn.disabled=false;
+});
+</script>
+<a href="https://wa.me/256785576219?text=Hello%20Uganda%20Red%20Cross%2C%20I%20want%20to%20book%20First%20Aid%20Training" target="_blank" class="whatsapp-btn">WhatsApp Chat</a>
+<style>
+.whatsapp-btn{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff!important;padding:14px 20px;border-radius:50px;font-weight:bold;font-size:14px;text-decoration:none;z-index:9999;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+</style>
+<!-- SEARCH POPUP -->
+<div id="searchBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:99999;align-items:center;justify-content:center;">
+  <div style="background:#fff;width:90%;max-width:500px;padding:20px;border-radius:12px;">
+    <h3>🔍 Search Uganda Red Cross</h3>
+    <input id="searchInput" oninput="doSearch()" placeholder="Type e.g. First Aid, Blood, Ambulance..." style="width:100%;padding:12px;font-size:16px;margin:10px 0;border:1px solid #ccc;border-radius:8px;">
+    <div id="searchResults"></div>
+    <button onclick="closePopups()" style="margin-top:10px;padding:10px 20px;background:#cc0000;color:#fff;border:none;border-radius:8px;">Close</button>
+  </div>
+</div>
+
+<!-- CART POPUP -->
+<div id="cartBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:99999;align-items:center;justify-content:center;">
+  <div style="background:#fff;width:90%;max-width:500px;padding:20px;border-radius:12px;text-align:center;">
+    <h3>🛒 Your Cart</h3>
+    <p style="margin:15px 0;">Your cart is empty.<br>No items yet.</p>
+    <p>To book a course, go to First Aid Training and click <b>Apply / Book Now</b> below.</p>
+    <button onclick="closePopups();showHome()" style="padding:10px 20px;background:#cc0000;color:#fff;border:none;border-radius:8px;">Browse Courses</button>
+    <button onclick="closePopups()" style="padding:10px 20px;background:#eee;border:none;border-radius:8px;">Close</button>
+  </div>
+</div>
+
+<!-- DONATE POPUP -->
+<div id="donateBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:99999;align-items:center;justify-content:center;overflow:auto;">
+  <div style="background:#fff;width:90%;max-width:500px;padding:20px;border-radius:12px;margin:20px auto;">
+    <h3>❤️ Donate - Save Lives</h3>
+    <p>Choose amount:</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <button onclick="setAmt(10000)" style="padding:10px 15px;border:1px solid #cc0000;border-radius:8px;">UGX 10,000</button>
+      <button onclick="setAmt(25000)" style="padding:10px 15px;border:1px solid #cc0000;border-radius:8px;">UGX 25,000</button>
+      <button onclick="setAmt(50000)" style="padding:10px 15px;border:1px solid #cc0000;border-radius:8px;">UGX 50,000</button>
+      <button onclick="setAmt(100000)" style="padding:10px 15px;border:1px solid #cc0000;border-radius:8px;">UGX 100,000</button>
+    </div>
+    <p><b>1. MTN MoMo:</b><br>Send to <b>0785576219</b><br>Name: Uganda Red Cross Society</p>
+    <p><b>2. Airtel Money:</b><br>Send to <b>0785576219</b><br>Name: Uganda Red Cross Society</p>
+    <p><b>3. Bank:</b><br>Contact us on 0800 211 088 for bank details</p>
+    <input id="donateAmt" placeholder="Or type your own amount e.g. 20000" style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;">
+    <a href="https://wa.me/256785576219?text=Hello%20I%20want%20to%20donate%20to%20Red%20Cross" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;">Send Donation Proof on WhatsApp</a>
+    <button onclick="closePopups()" style="margin-top:10px;padding:10px 20px;background:#cc0000;color:#fff;border:none;border-radius:8px;width:100%;">Close</button>
+  </div>
+</div>
+
+<script>
+function closePopups(){document.getElementById('searchBox').style.display='none';document.getElementById('cartBox').style.display='none';document.getElementById('donateBox').style.display='none';}
+function openSearch(){closePopups();var s=document.getElementById('searchBox');s.style.display='flex';setTimeout(function(){document.getElementById('searchInput').focus()},100);doSearch();}
+function openCart(){closePopups();document.getElementById('cartBox').style.display='flex';}
+function openDonate(){closePopups();document.getElementById('donateBox').style.display='flex';}
+function setAmt(a){document.getElementById('donateAmt').value=a;}
+function doSearch(){
+  var q=document.getElementById('searchInput').value.toLowerCase();
+  var box=document.getElementById('searchResults'); box.innerHTML='';
+  if(!q){box.innerHTML='<p style="color:#777;">Type to search...</p>';return;}
+  var found=0;
+  Object.keys(PAGES).forEach(function(title){
+    if(title.toLowerCase().includes(q)){
+      found++;
+      box.innerHTML+='<div onclick="closePopups();openPage(\''+title.replace(/'/g,"\\'")+'\')" style="padding:10px;border-bottom:1px solid #eee;cursor:pointer;">'+title+' →</div>';
+    }
+  });
+  if(found==0) box.innerHTML='<p>No result for "'+q+'". Try First Aid, Blood, Ambulance.</p>';
+}
+</script>
+</body>
+</html>

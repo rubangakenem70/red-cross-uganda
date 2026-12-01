@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - Applications</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial, sans-serif;padding:0;background:#f4f5f7;margin:0;display:flex;min-height:100vh}
+.sidebar{width:220px;background:#1e1e2e;color:#fff;padding:20px 0;flex-shrink:0}
+.sidebar h2{padding:0 20px;color:#fff;font-size:20px;margin:0 0 5px}
+.sidebar h2 span{color:#E30613}
+.sidebar p{padding:0 20px;color:#aaa;font-size:12px;margin:0 0 20px}
+.side-link{display:block;padding:12px 20px;color:#ddd;text-decoration:none;cursor:pointer;border-left:4px solid transparent;font-weight:bold}
+.side-link:hover{background:#2a2a3d}
+.side-link.active{background:#2a2a3d;border-left-color:#E30613;color:#fff}
+.main{flex:1;padding:20px;min-width:0}
+.top{background:#fff;padding:20px;border-radius:10px;margin-bottom:15px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+h1{color:#E30613;margin:0 0 10px;font-size:24px}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.stat{background:#f4f5f7;border-radius:10px;padding:12px 20px;min-width:120px;text-align:center}
+.stat b{font-size:22px;display:block;color:#111}
+.stat span{font-size:12px;color:#777}
+.btn{background:#E30613;color:#fff;border:none;padding:10px 14px;border-radius:6px;cursor:pointer;font-weight:bold;margin:3px;white-space:nowrap}
+.btn-green{background:#0a7a42}.btn-blue{background:#0b5ed7}.btn-grey{background:#555}.btn-black{background:#111}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input,select{padding:10px;border:1px solid #ddd;border-radius:6px;margin:3px}
+.filters{background:#fff;padding:14px;border-radius:10px;margin-bottom:15px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+table{width:100%;background:#fff;border-collapse:collapse;font-size:12px;min-width:1150px}
+th,td{border:1px solid #eee;padding:1px 6px;text-align:left;line-height:19px;height:19px;font-size:12px;white-space:nowrap;overflow:hidden}
+tr{height:19px}
+td:last-child{white-space:nowrap;min-width:135px}
+td:last-child .btn{display:inline-block;padding:2px 7px;font-size:11px;margin:0 2px;line-height:14px}
+td input[type="checkbox"]{width:13px;height:13px;margin:0;vertical-align:middle}
+th input[type="checkbox"]{width:13px;height:13px;margin:0;vertical-align:middle}
+th{background:#E30613;color:#fff;cursor:pointer;white-space:nowrap}
+th:hover{background:#b00510}
+tr:nth-child(even){background:#f9f9f9}
+tr.dup-row{background:#d4ffda !important}
+tr.dup-row:nth-child(even){background:#c8f5cf !important}
+.badge{background:#ffecec;color:#E30613;padding:1px 6px;border-radius:20px;font-size:10px;font-weight:bold;line-height:15px;display:inline-block}
+.badge-done{background:#e6ffe6;color:#0a7a42}
+.dup-badge{background:#0a7a42;color:#fff;padding:1px 7px;border-radius:20px;font-size:10px;font-weight:bold;line-height:15px;display:inline-block;white-space:nowrap}
+.tabs{margin:10px 0;text-align:center}.tab{padding:10px 22px;border:none;border-radius:20px;cursor:pointer;font-weight:bold;background:#ddd}
+.tab.active{background:#E30613;color:#fff}
+.pagination{display:flex;gap:6px;justify-content:center;align-items:center;margin:15px 0;flex-wrap:wrap}
+.page-btn{padding:8px 14px;border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer;font-weight:bold}
+.page-btn.active{background:#E30613;color:#fff;border-color:#E30613}
+.print-only{display:none}
+@media print{body{background:#fff}.no-print{display:none!important}.print-only{display:block}.sidebar{display:none}}
+@media(max-width:700px){.sidebar{width:100%;display:flex;flex-direction:column}body{flex-direction:column}}
+</style></head>
+<body>
+<div class="sidebar no-print">
+<h2>Red Cross <span>Admin</span></h2>
+<p>Uganda Red Cross Society</p>
+<a class="side-link active" id="linkInbox" onclick="showView('inbox')">📥 Inbox</a>
+<a class="side-link" id="linkTrash" onclick="showView('trash')">🗑️ Trash</a>
+<a class="side-link" onclick="window.location.href='index.html'">🌐 Back to Website</a>
+<a class="side-link" onclick="location.reload()">🔄 Refresh</a>
+</div>
+
+<div class="main">
+<div class="top no-print">
+<h1>Applications Dashboard</h1>
+<div class="stats">
+<div class="stat"><b id="count">0</b><span>Total</span></div>
+<div class="stat"><b id="showCount">0</b><span>Showing / Filtered</span></div>
+<div class="stat"><b id="trashCount">0</b><span>Trash</span></div>
+<div class="stat"><b id="dupCount">0</b><span>Duplicates</span></div>
+<div class="stat"><b id="pageInfo">Page 1</b><span>Pagination</span></div>
+</div>
+<div style="margin-top:12px">
+<button class="btn btn-green" onclick="downloadCSV()">Download Excel / CSV</button>
+<button class="btn btn-grey" onclick="downloadPDF()">Download PDF / Print</button>
+<button class="btn" onclick="deleteSelected()">Delete Selected</button>
+<button class="btn btn-black" onclick="emptyTrash()">Empty Trash Forever</button>
+</div>
+</div>
+
+<div class="tabs no-print">
+<button class="tab active" id="tabInbox" onclick="showView('inbox')">Inbox</button>
+<button class="tab" id="tabTrash" onclick="showView('trash')">Trash</button>
+</div>
+
+<div class="filters no-print">
+<input id="search" placeholder="Search name, phone, email, district..." onkeyup="goPage(1);applyFilters()" style="flex:1;min-width:200px;max-width:400px">
+<select id="filterCourse" onchange="goPage(1);applyFilters()"><option value="">All Courses</option></select>
+<select id="filterStatus" onchange="goPage(1);applyFilters()"><option value="">All Status</option><option>New</option><option>Done</option></select>
+<select id="filterDistrict" onchange="goPage(1);applyFilters()"><option value="">All Districts</option></select>
+<input type="date" id="filterDate" onchange="goPage(1);applyFilters()">
+<button class="btn btn-grey" onclick="clearFilters()">Clear Filters</button>
+<label style="font-weight:bold"><input type="checkbox" id="selectAll" onchange="toggleAll(this)"> Select All</label>
+</div>
+
+<div class="print-only"><h2>Uganda Red Cross - Applications Report</h2><p id="printDate"></p></div>
+<div style="overflow-x:auto;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.1)">
+<table>
+<thead><tr>
+<th class="no-print"><input type="checkbox" id="headerCheck" onchange="toggleAll(this)"></th>
+<th onclick="sortBy('dateString')">Date ↕</th>
+<th onclick="sortBy('name')">Name ↕</th>
+<th onclick="sortBy('phone')">Phone ↕</th>
+<th onclick="sortBy('email')">Email ↕</th>
+<th onclick="sortBy('district')">District ↕</th>
+<th onclick="sortBy('course')">Course ↕</th>
+<th>Message</th>
+<th onclick="sortBy('status')">Status ↕</th>
+<th>Dup</th>
+<th class="no-print">Action</th>
+</tr></thead>
+<tbody id="tbody"><tr><td colspan="11">Loading...</td></tr></tbody>
+</table>
+</div>
+
+<div class="pagination no-print" id="pagination"></div>
+<p class="no-print" style="text-align:center;color:#777">Click any red header to Sort. Tick checkbox then Delete Selected. Scroll right to see Trash button. Duplicate = same Phone + Email.</p>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyBP7fNl63AlOMkC8PoEDw3I7HXYEFnhJxE",authDomain:"red-cross-uganda.firebaseapp.com",projectId:"red-cross-uganda",storageBucket:"red-cross-uganda.firebasestorage.app",messagingSenderId:"798600376367",appId:"1:798600376367:web:6724c12ac907d62b5696da",measurementId:"G-1KW3DXSFEC"};
+firebase.initializeApp(firebaseConfig);const db=firebase.firestore();
+let allData=[],trashData=[],view='inbox',sortKey='dateString',sortDir=-1,selected=new Set();
+let filtered=[],currentPage=1,pageSize=10;
+db.collection("applications").orderBy("createdAt","desc").onSnapshot(snap=>{allData=[];snap.forEach(d=>{let x=d.data();x.id=d.id;allData.push(x);});buildFilters();applyFilters();});
+db.collection("trash").orderBy("deletedAt","desc").onSnapshot(snap=>{trashData=[];snap.forEach(d=>{let x=d.data();x.id=d.id;trashData.push(x);});document.getElementById('trashCount').innerText=trashData.length;if(view==='trash')applyFilters();});
+
+function showView(v){view=v;currentPage=1;document.getElementById('tabInbox').classList.toggle('active',v==='inbox');document.getElementById('tabTrash').classList.toggle('active',v==='trash');document.getElementById('linkInbox').classList.toggle('active',v==='inbox');document.getElementById('linkTrash').classList.toggle('active',v==='trash');selected.clear();syncChecks();applyFilters();}
+function buildFilters(){
+ let courses=[...new Set(allData.map(d=>d.course).filter(Boolean))];
+ let districts=[...new Set(allData.map(d=>d.district).filter(Boolean))];
+ let curC=document.getElementById('filterCourse').value, curD=document.getElementById('filterDistrict').value;
+ document.getElementById('filterCourse').innerHTML='<option value="">All Courses</option>'+courses.map(c=>`<option>${c}</option>`).join('');
+ document.getElementById('filterDistrict').innerHTML='<option value="">All Districts</option>'+districts.map(c=>`<option>${c}</option>`).join('');
+ document.getElementById('filterCourse').value=curC;document.getElementById('filterDistrict').value=curD;
+}
+function sortBy(k){if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1;}applyFilters();}
+function goPage(p){currentPage=p;}
+function dupKey(d){return ((d.phone||'').trim()+'|'+(d.email||'').trim().toLowerCase());}
+function applyFilters(){
+ let q=document.getElementById('search').value.toLowerCase();
+ let fc=document.getElementById('filterCourse').value, fs=document.getElementById('filterStatus').value, fd=document.getElementById('filterDistrict').value, fdate=document.getElementById('filterDate').value;
+ filtered=(view==='inbox'?allData:trashData).filter(d=>{
+   if(q && !JSON.stringify(d).toLowerCase().includes(q))return false;
+   if(fc && d.course!==fc)return false;
+   if(fs && d.status!==fs)return false;
+   if(fd && d.district!==fd)return false;
+   if(fdate && !(d.dateString||'').includes(fdate))return false;
+   return true;
+ });
+ filtered.sort((a,b)=>{let x=(a[sortKey]||'').toString().toLowerCase(), y=(b[sortKey]||'').toString().toLowerCase();return x<y? -1*sortDir : x>y? 1*sortDir : 0;});
+ let totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+ if(currentPage>totalPages)currentPage=totalPages;
+ let start=(currentPage-1)*pageSize;
+ let pageItems=filtered.slice(start,start+pageSize);
+ document.getElementById('count').innerText=allData.length;
+ document.getElementById('showCount').innerText=filtered.length;
+ document.getElementById('pageInfo').innerText='Page '+currentPage+' of '+totalPages;
+ let dupMap={};
+ filtered.forEach(d=>{let k=dupKey(d);dupMap[k]=(dupMap[k]||0)+1;});
+ let dupTotal=filtered.filter(d=>dupMap[dupKey(d)]>1).length;
+ document.getElementById('dupCount').innerText=dupTotal;
+ document.getElementById('tbody').innerHTML=pageItems.map(d=>{
+   let dupNum=dupMap[dupKey(d)]||1;
+   let isDup=dupNum>1;
+   return `<tr class="${isDup?'dup-row':''}">
+ <td class="no-print"><input type="checkbox" ${selected.has(d.id)?'checked':''} onchange="toggleOne('${d.id}',this.checked)"></td>
+ <td>${d.dateString||''}</td><td><b>${d.name||''}</b></td><td>${d.phone||''}</td><td>${d.email||''}</td><td>${d.district||''}</td><td><b>${d.course||''}</b></td><td>${d.message||''}</td>
+ <td><span class="badge ${d.status==='Done'?'badge-done':''}">${d.status||'New'}</span></td>
+ <td>${isDup?`<span class="dup-badge">x${dupNum} Dup</span>`:'-'}</td>
+ <td class="no-print">${view==='inbox'?`<button class="btn" onclick="markDone('${d.id}')">Done</button> <button class="btn btn-grey" onclick="moveToTrash('${d.id}')">Trash</button>`:`<button class="btn btn-green" onclick="restore('${d.id}')">Restore</button> <button class="btn" onclick="deleteForever('${d.id}')">Delete Forever</button>`}</td>
+ </tr>`;}).join('')||'<tr><td colspan="11">No applications</td></tr>';
+ renderPagination(totalPages);
+ syncChecks();
+}
+function renderPagination(totalPages){
+ let h='';
+ if(totalPages<=1){document.getElementById('pagination').innerHTML='';return;}
+ h+=`<button class="page-btn" ${currentPage===1?'disabled':''} onclick="goPage(${currentPage-1});applyFilters()">‹ Prev</button>`;
+ for(let i=1;i<=totalPages;i++){h+=`<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i});applyFilters()">${i}</button>`;}
+ h+=`<button class="page-btn" ${currentPage===totalPages?'disabled':''} onclick="goPage(${currentPage+1});applyFilters()">Next ›</button>`;
+ document.getElementById('pagination').innerHTML=h;
+}
+function syncChecks(){
+ let pageIds=filtered.slice((currentPage-1)*pageSize,currentPage*pageSize).map(d=>d.id);
+ let allChecked=pageIds.length>0 && pageIds.every(id=>selected.has(id));
+ document.getElementById('selectAll').checked=allChecked;
+ document.getElementById('headerCheck').checked=allChecked;
+}
+function clearFilters(){document.getElementById('search').value='';document.getElementById('filterCourse').value='';document.getElementById('filterStatus').value='';document.getElementById('filterDistrict').value='';document.getElementById('filterDate').value='';currentPage=1;applyFilters();}
+function toggleAll(cb){
+ let pageIds=filtered.slice((currentPage-1)*pageSize,currentPage*pageSize).map(d=>d.id);
+ if(cb.checked)pageIds.forEach(id=>selected.add(id));else pageIds.forEach(id=>selected.delete(id));
+ document.getElementById('selectAll').checked=cb.checked;document.getElementById('headerCheck').checked=cb.checked;
+ applyFilters();
+}
+function toggleOne(id,checked){if(checked)selected.add(id);else selected.delete(id);syncChecks();}
+async function markDone(id){await db.collection("applications").doc(id).update({status:"Done"});}
+async function moveToTrash(id){let doc=await db.collection("applications").doc(id).get();if(!doc.exists)return;let d=doc.data();d.deletedAt=new Date().toLocaleString();await db.collection("trash").doc(id).set(d);await db.collection("applications").doc(id).delete();selected.delete(id);}
+async function deleteSelected(){
+ if(selected.size===0){alert("Tick checkboxes first");return;}
+ if(view==='inbox'){
+   if(!confirm("Move "+selected.size+" to Trash?"))return;
+   let ids=[...selected];selected.clear();
+   for(let id of ids){await moveToTrash(id);}
+ } else {
+   if(!confirm("Delete "+selected.size+" FOREVER? Cannot undo."))return;
+   let ids=[...selected];selected.clear();
+   for(let id of ids){await db.collection("trash").doc(id).delete();}
+ }
+ applyFilters();
+}
+async function restore(id){let doc=await db.collection("trash").doc(id).get();if(!doc.exists)return;let d=doc.data();delete d.deletedAt;await db.collection("applications").doc(id).set(d);await db.collection("trash").doc(id).delete();}
+async function deleteForever(id){if(!confirm("Delete forever? Cannot undo."))return;await db.collection("trash").doc(id).delete();}
+async function emptyTrash(){if(!confirm("Empty ALL trash forever?"))return;for(let d of [...trashData]){await db.collection("trash").doc(d.id).delete();}}
+function downloadCSV(){
+ let list=view==='inbox'?allData:trashData;
+ let rows=[["Date","Name","Phone","Email","District","Course","Message","Status","DupCount"]];
+ list.forEach(d=>{let all=(view==='inbox'?allData:trashData);let c=all.filter(x=>dupKey(x)===dupKey(d)).length;rows.push([d.dateString||'',d.name||'',d.phone||'',d.email||'',d.district||'',d.course||'',(d.message||'').replace(/,/g,' '),d.status||'',c]);});
+ let csv=rows.map(r=>r.map(c=>'"'+c+'"').join(',')).join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='red-cross-applications.csv';a.click();
+}
+function downloadPDF(){document.getElementById('printDate').innerText="Date: "+new Date().toLocaleString()+" | Total: "+allData.length;window.print();}
+</script>
+</body></html>
